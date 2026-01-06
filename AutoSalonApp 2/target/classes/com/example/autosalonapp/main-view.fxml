@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.HBox?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.autosalonapp.MainWindowController"
+      spacing="10" alignment="TOP_CENTER">
+
+    <TabPane prefWidth="800" prefHeight="600">
+
+        <!-- Вкладка с доступными автомобилями -->
+        <Tab text="Автомобили в продаже">
+            <VBox spacing="10">
+
+                <Button fx:id="addCarButton" text="Добавить автомобиль">
+                    <VBox.margin>
+                        <Insets top="15" right="10" bottom="10" left="10"/>
+                    </VBox.margin>
+                </Button>
+
+            <TableView fx:id="availableCarsTable" prefWidth="780" prefHeight="550">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="brandColumn" text="Марка" prefWidth="150"/>
+                    <TableColumn fx:id="modelColumn" text="Модель" prefWidth="150"/>
+                    <TableColumn fx:id="yearColumn" text="Год" prefWidth="100"/>
+                    <TableColumn fx:id="priceColumn" text="Цена" prefWidth="100"/>
+                    <TableColumn fx:id="vinColumn" text="VIN" prefWidth="150"/>
+                    <TableColumn fx:id="actionColumn" text="Действие" prefWidth="120"/>
+                </columns>
+            </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Вкладка с проданными автомобилями -->
+        <Tab text="Продажи автомобилей">
+            <VBox spacing="10">
+
+                <HBox spacing="10">
+                    <padding>
+                        <Insets top="15" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <Button text="График продаж по месяцам" onAction="#onChart"/>
+
+                    <Button text="Диаграмма продаж по маркам авто" onAction="#onBrandSalesChart"/>
+                </HBox>
+
+                <!-- SplitPane для двух таблиц -->
+                <SplitPane orientation="VERTICAL" prefWidth="780" prefHeight="550">
+
+                    <!-- Верхняя таблица: Продажи -->
+                    <TableView fx:id="salesTable" prefHeight="275">
+                        <columns>
+                            <TableColumn fx:id="saleIdColumn" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="saleDateColumn" text="Дата продажи" prefWidth="120"/>
+                            <TableColumn fx:id="saleCarColumn" text="Автомобиль" prefWidth="200"/>
+                            <TableColumn fx:id="salePriceColumn" text="Цена" prefWidth="100"/>
+                            <TableColumn fx:id="saleClientColumn" text="Покупатель" prefWidth="200"/>
+                            <TableColumn fx:id="saleActionColumn" text="Действие" prefWidth="300"/>
+                        </columns>
+                    </TableView>
+
+                    <!-- Нижняя таблица: Техобслуживание -->
+                    <TableView fx:id="serviceTable" prefHeight="275">
+                        <columns>
+                            <TableColumn fx:id="serviceIdColumn" text="ID ТО" prefWidth="50"/>
+                            <TableColumn fx:id="serviceDateColumn" text="Дата ТО" prefWidth="120"/>
+                            <TableColumn fx:id="serviceCarColumn" text="Автомобиль" prefWidth="200"/>
+                            <TableColumn fx:id="serviceDescriptionColumn" text="Описание" prefWidth="150"/>
+                            <TableColumn fx:id="serviceMileageColumn" text="Пробег" prefWidth="100"/>
+                            <TableColumn fx:id="serviceCostColumn" text="Стоимость" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+
+                </SplitPane>
+            </VBox>
+        </Tab>
+        <Tab fx:id="usersTab" text="Пользователи">
+            <VBox spacing="10">
+                <TableView fx:id="usersTable"  prefWidth="780" prefHeight="550">
+                    <columns>
+                        <TableColumn fx:id="userIdColumn" text="ID" prefWidth="60"/>
+                        <TableColumn fx:id="userLoginColumn" text="Логин" prefWidth="120"/>
+                        <TableColumn fx:id="userFullNameColumn" text="ФИО" prefWidth="200"/>
+                        <TableColumn fx:id="userEmailColumn" text="Email" prefWidth="200"/>
+                        <TableColumn fx:id="userRoleColumn" text="Роль" prefWidth="120"/>
+                        <TableColumn fx:id="userActiveColumn" text="Активен" prefWidth="80"/>
+                        <TableColumn fx:id="userActionColumn" text="Действие" prefWidth="140"/>
+
+                    </columns>
+                </TableView>
+
+            </VBox>
+        </Tab>
+    </TabPane>
+
+</VBox>
+
